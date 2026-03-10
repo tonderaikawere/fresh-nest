@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; text-align: center;">
+    <h1 style="font-size: 8rem; font-weight: 700; margin-bottom: 1rem; background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">404</h1>
+    <h2 style="font-size: 2rem; margin-bottom: 2rem;">Lost in Space?</h2>
+    <p style="color: var(--text-secondary); max-width: 500px; margin-bottom: 4rem; font-size: 1.1rem;">The page you're looking for has drifted beyond our orbit. Let's get you back to the collection.</p>
+    <a href="{{ url_for('home') }}" class="btn btn-primary" style="padding: 1.25rem 3rem;">Return to Home</a>
+</div>
+{% endblock %}

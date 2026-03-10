@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; padding: 4rem 0;">
+    <div>
+        <h1 style="font-size: 3.5rem; margin-bottom: 1.5rem;">Get in Touch</h1>
+        <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 3rem;">Have questions about our producers or your delivery? We're here to help you enjoy the best of the nest.</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                <div style="width: 50px; height: 50px; background: rgba(136, 208, 75, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent-primary);">📍</div>
+                <div>
+                    <h4 style="margin-bottom: 0.25rem;">Market Office</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">123 Orchard Lane, Green Valley</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                <div style="width: 50px; height: 50px; background: rgba(136, 208, 75, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent-primary);">📧</div>
+                <div>
+                    <h4 style="margin-bottom: 0.25rem;">Email Us</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">hello@freshnestmarket.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="glass" style="padding: 3.5rem; border-radius: 32px;">
+        <form action="#" method="POST">
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Name</label>
+                <input type="text" required class="glass" style="width: 100%; padding: 1rem; border-radius: 12px; color: white;">
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Email</label>
+                <input type="email" required class="glass" style="width: 100%; padding: 1rem; border-radius: 12px; color: white;">
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Message</label>
+                <textarea rows="4" required class="glass" style="width: 100%; padding: 1rem; border-radius: 12px; color: white; resize: none;"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.25rem;">Send Message</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

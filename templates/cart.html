@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 style="font-size: 3rem; margin-bottom: 3rem;">Shopping Bag</h1>
+
+{% if cart_items %}
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; align-items: start;">
+    <div class="cart-items">
+        {% for item in cart_items %}
+        <div class="glass" style="display: flex; gap: 2rem; padding: 1.5rem; border-radius: 24px; margin-bottom: 1.5rem; align-items: center;">
+            <div style="width: 120px; aspect-ratio: 1; background: #1a1a1a; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                <span style="font-size: 0.8rem; color: var(--text-secondary); text-align: center;">{{ item.product.name }}</span>
+            </div>
+            <div style="flex: 1;">
+                <h3 style="margin-bottom: 0.25rem;">{{ item.product.name }}</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Category: {{ item.product.category.name }}</p>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-weight: 600; font-size: 1.1rem; margin-bottom: 0.5rem;">${{ "%.2f"|format(item.product.price) }}</div>
+                <div style="display: flex; align-items: center; gap: 1rem; justify-content: flex-end;">
+                    <span style="color: var(--text-secondary);">Qty: {{ item.quantity }}</span>
+                    <a href="{{ url_for('remove_from_cart', product_id=item.product.id) }}" style="color: #ff4d4d; text-decoration: none; font-size: 0.8rem;">Remove</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="cart-summary glass" style="padding: 2.5rem; border-radius: 32px; position: sticky; top: 100px;">
+        <h2 style="margin-bottom: 2rem;">Summary</h2>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; color: var(--text-secondary);">
+            <span>Subtotal</span>
+            <span>${{ "%.2f"|format(total) }}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; color: var(--text-secondary);">
+            <span>Shipping</span>
+            <span>Calculated at checkout</span>
+        </div>
+        <div style="border-top: 1px solid var(--border-color); padding-top: 1.5rem; display: flex; justify-content: space-between; margin-bottom: 2.5rem; font-size: 1.25rem; font-weight: 700;">
+            <span>Total</span>
+            <span>${{ "%.2f"|format(total) }}</span>
+        </div>
+        <a href="#" class="btn btn-primary" style="display: block; text-align: center; padding: 1.25rem;">Checkout Now</a>
+    </div>
+</div>
+{% else %}
+<div style="text-align: center; padding: 5rem 0;">
+    <h2 style="color: var(--text-secondary); margin-bottom: 2rem;">Your cart is empty</h2>
+    <a href="{{ url_for('home') }}" class="btn btn-primary">Continue Shopping</a>
+</div>
+{% endif %}
+{% endblock %}

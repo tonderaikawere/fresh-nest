@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 style="font-size: 3rem; margin-bottom: 3.5rem;">Secure Checkout</h1>
+
+<form method="POST" style="display: grid; grid-template-columns: 2fr 1fr; gap: 5rem;">
+    <div class="checkout-details">
+        <div class="glass" style="padding: 3rem; border-radius: 32px; margin-bottom: 2.5rem;">
+            <h2 style="margin-bottom: 2rem;">Shipping Address</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">First Name</label>
+                    <input type="text" required class="glass" style="width: 100%; padding: 1rem; border-radius: 12px; color: white;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">Last Name</label>
+                    <input type="text" required class="glass" style="width: 100%; padding: 1rem; border-radius: 12px; color: white;">
+                </div>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">Address</label>
+                <input type="text" required class="glass" style="width: 100%; padding: 1rem; border-radius: 12px; color: white;">
+            </div>
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">City</label>
+                    <input type="text" required class="glass" style="width: 100%; padding: 1rem; border-radius: 12px; color: white;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">Postal Code</label>
+                    <input type="text" required class="glass" style="width: 100%; padding: 1rem; border-radius: 12px; color: white;">
+                </div>
+            </div>
+        </div>
+        
+        <div class="glass" style="padding: 3rem; border-radius: 32px;">
+            <h2 style="margin-bottom: 2rem;">Payment Method</h2>
+            <div style="padding: 1.5rem; border: 1px solid var(--accent-primary); border-radius: 16px; background: rgba(0, 212, 255, 0.05); display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                <div style="width: 20px; height: 20px; border-radius: 50%; border: 5px solid var(--accent-primary);"></div>
+                <span style="font-weight: 500;">Credit / Debit Card</span>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">Card Number</label>
+                <input type="text" placeholder="#### #### #### ####" class="glass" style="width: 100%; padding: 1rem; border-radius: 12px; color: white;">
+            </div>
+        </div>
+    </div>
+    
+    <div class="order-summary">
+        <div class="glass" style="padding: 2.5rem; border-radius: 32px; position: sticky; top: 100px;">
+            <h2 style="margin-bottom: 2rem;">Order Review</h2>
+            {% for item in cart_items %}
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem;">
+                <span style="color: var(--text-secondary);">{{ item.product.name }} (x{{ item.quantity }})</span>
+                <span>${{ "%.2f"|format(item.total) }}</span>
+            </div>
+            {% endfor %}
+            <div style="border-top: 1px solid var(--border-color); padding-top: 1.5rem; margin-top: 1.5rem; display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 700; margin-bottom: 2.5rem;">
+                <span>Total Due</span>
+                <span>${{ "%.2f"|format(total) }}</span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.25rem;">Place Order</button>
+        </div>
+    </div>
+</form>
+{% endblock %}

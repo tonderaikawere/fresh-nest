@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2rem;">
+    <div class="product-image-large glass" style="aspect-ratio: 1; border-radius: 32px; overflow: hidden;">
+        <img src="{{ url_for('static', filename='img/' + product.image_file) }}" alt="{{ product.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+    </div>
+    
+    <div class="product-details">
+        <nav style="position: static; background: transparent; backdrop-filter: none; border: none; padding: 0; height: auto; margin-bottom: 1rem;">
+            <a href="{{ url_for('home') }}" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">&larr; Back to Shop</a>
+        </nav>
+        
+        <span style="color: var(--accent-primary); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;">{{ product.category.name }}</span>
+        <h1 style="font-size: 3.5rem; margin: 0.5rem 0 1.5rem;">{{ product.name }}</h1>
+        <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">{{ product.description }}</p>
+        
+        <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 2.5rem;">${{ "%.2f"|format(product.price) }}</div>
+        
+        <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST" style="display: flex; gap: 1.5rem; align-items: center;">
+            <div class="glass" style="display: flex; align-items: center; padding: 0.5rem 1.5rem; border-radius: 50px;">
+                <input type="number" name="quantity" value="1" min="1" style="background: none; border: none; color: white; width: 40px; text-align: center; font-weight: 600; appearance: textfield;">
+            </div>
+            <button type="submit" class="btn btn-primary" style="flex: 1; padding: 1.25rem;">Add to Cart</button>
+        </form>
+        
+        <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-color); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div>
+                <h4 style="margin-bottom: 0.5rem;">Free Shipping</h4>
+                <p style="color: var(--text-secondary); font-size: 0.8rem;">On orders over $500. Securely delivered to your doorstep.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 0.5rem;">Premium Warranty</h4>
+                <p style="color: var(--text-secondary); font-size: 0.8rem;">2 years of global coverage and support included.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

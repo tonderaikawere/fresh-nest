@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start;">
+    <div class="user-sidebar">
+        <div class="glass" style="padding: 3rem; border-radius: 32px; text-align: center;">
+            <div style="width: 120px; height: 120px; background: var(--surface-color); border-radius: 50%; margin: 0 auto 2rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 2px solid var(--accent-primary);">
+                👩‍🚀
+            </div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">{{ current_user.username }}</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem;">{{ current_user.email }}</p>
+            <div style="border-top: 1px solid var(--border-color); padding-top: 2rem; display: flex; flex-direction: column; gap: 1rem;">
+                <a href="#" style="color: var(--accent-primary); text-decoration: none; font-weight: 500;">Edit Profile</a>
+                <a href="{{ url_for('logout') }}" style="color: #ff4d4d; text-decoration: none; font-weight: 500;">Logout</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="orders-section">
+        <h1 style="margin-bottom: 3rem;">Recent Orders</h1>
+        {% if orders %}
+            {% for order in orders %}
+            <div class="glass" style="padding: 2.5rem; border-radius: 24px; margin-bottom: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <div>
+                        <span style="color: var(--text-secondary); font-size: 0.9rem;">Order ID:</span>
+                        <span style="font-weight: 600; margin-left: 0.5rem;">#{{ order.id }}</span>
+                    </div>
+                    <div class="glass status-badge {% if order.status == 'Completed' %}status-completed{% else %}status-pending{% endif %}">
+                        {{ order.status }}
+                    </div>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    {% for item in order.items %}
+                    <div style="display: flex; justify-content: space-between; font-size: 0.95rem;">
+                        <span style="color: var(--text-secondary);">{{ item.product.name }} (x{{ item.quantity }})</span>
+                        <span>${{ "%.2f"|format(item.price * item.quantity) }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div style="border-top: 1px solid var(--border-color); margin-top: 2rem; padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: baseline;">
+                    <span style="color: var(--text-secondary); font-size: 0.9rem;">{{ order.date_ordered.strftime('%B %d, %Y') }}</span>
+                    <div style="font-size: 1.25rem; font-weight: 700;">Total Paid: <span style="color: var(--accent-primary);">${{ "%.2f"|format(order.total_price) }}</span></div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="glass" style="padding: 5rem; border-radius: 32px; text-align: center;">
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">You haven't placed any orders yet.</p>
+                <a href="{{ url_for('shop') }}" class="btn btn-primary">Start Shopping</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

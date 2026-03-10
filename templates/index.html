@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Section 1: Hero -->
+<section class="hero">
+    <div style="max-width: 850px; position: relative; z-index: 2; padding-top: 2rem;">
+        <h1 style="margin-top: 0;">Nourish Your Body with the Best of Nature.</h1>
+        <p style="font-size: 1.25rem; margin-bottom: 3rem; color: rgba(255,255,255,0.9); max-width: 700px; margin-left: auto; margin-right: auto;">Explore over 100 hand-picked organic products from local farm partners. Straight from the harvest to your kitchen.</p>
+        <div style="display: flex; gap: 1.5rem; justify-content: center;">
+            <a href="{{ url_for('shop') }}" class="btn btn-primary btn-small">Shop the Market</a>
+            <a href="{{ url_for('about') }}" class="btn btn-secondary btn-small" style="border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05);">Our Story</a>
+        </div>
+    </div>
+</section>
+
+<!-- Section 2: Seasonal Highlights (Reset to 6) -->
+<section class="home-section" id="products">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem;">
+        <div>
+            <h2 style="font-size: 3rem; margin-bottom: 1rem;">Seasonal Highlights</h2>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">Top-tier picks from this week's fresh harvest.</p>
+        </div>
+        <a href="{{ url_for('shop') }}" style="color: var(--accent-primary); text-decoration: none; font-weight: 600; font-size: 1.1rem;">Explore All 100+ &rarr;</a>
+    </div>
+    
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card glass">
+            <div class="product-image">
+                <img src="{{ url_for('static', filename='img/' + product.image_file) }}" alt="{{ product.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="product-info">
+                <span style="color: var(--accent-primary); font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">{{ product.category.name }}</span>
+                <h3 style="margin: 0.5rem 0 1rem;">{{ product.name }}</h3>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="product-price">${{ "%.2f"|format(product.price) }}</span>
+                    <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-primary" style="padding: 0.6rem 1.25rem; font-size: 0.85rem; border-radius: 12px;">Grab it</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Section 3: Shop by Aisle (Expanded to 8 with real icons) -->
+<section class="home-section">
+    <div style="text-align: center; margin-bottom: 5rem;">
+        <h2 style="font-size: 3rem; margin-bottom: 1rem;">Shop by Aisle</h2>
+        <p style="color: var(--text-secondary); font-size: 1.1rem;">Explore our curated selection across 10 specialized categories.</p>
+    </div>
+    <div class="category-grid" style="grid-template-columns: repeat(4, 1fr);">
+        {% for category in featured_categories %}
+        <a href="{{ url_for('shop', category_id=category.id) }}" style="text-decoration: none; color: white; display: block;">
+            <div class="glass category-card">
+                <div style="font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--accent-primary);">
+                    {% if category.name == 'Fresh Produce' %}<i class="fas fa-carrot"></i>
+                    {% elif category.name == 'Artisan Bakery' %}<i class="fas fa-bread-slice"></i>
+                    {% elif category.name == 'Farm-Fresh Dairy' %}<i class="fas fa-egg"></i>
+                    {% elif category.name == 'Premium Meats' %}<i class="fas fa-drumstick-bite"></i>
+                    {% elif category.name == 'Pantry Essentials' %}<i class="fas fa-oil-can"></i>
+                    {% elif category.name == 'Organic Beverages' %}<i class="fas fa-wine-glass-alt"></i>
+                    {% elif category.name == 'Deli & Prepared' %}<i class="fas fa-utensils"></i>
+                    {% elif category.name == 'Snacks & Treats' %}<i class="fas fa-cookie-bite"></i>
+                    {% else %}<i class="fas fa-leaf"></i>{% endif %}
+                </div>
+                <h4 style="font-size: 1.25rem;">{{ category.name }}</h4>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Section 4: Our Story Highlight -->
+<section class="home-section">
+    <div class="glass" style="display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; border-radius: 48px; padding: 5rem; overflow: hidden;">
+        <div style="position: relative;">
+            <div style="width: 100%; aspect-ratio: 1; border-radius: 32px; background: url('/static/img/product.jpg'); background-size: cover; background-position: center;"></div>
+        </div>
+        <div>
+            <span style="color: var(--accent-primary); font-weight: 600; text-transform: uppercase; letter-spacing: 2px;">The Fresh Nest Story</span>
+            <h2 style="font-size: 3.5rem; margin: 1.5rem 0 2.5rem;">Bridging the Farm to Your Table.</h2>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2.5rem; font-size: 1.1rem;">We believe in a world where quality food is accessible and sustainable. Our journey started by connecting local organic farmers directly to your doorstep, cutting out the middleman and keeping the freshness intact.</p>
+            <a href="{{ url_for('about') }}" class="btn btn-primary" style="padding: 1rem 2.5rem;">Read Our Mission</a>
+        </div>
+    </div>
+</section>
+
+<!-- Section 5: Freshness Guarantee -->
+<section class="home-section" style="text-align: center;">
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem;">
+        <div>
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3 style="margin-bottom: 1rem;">Quality Certified</h3>
+            <p style="color: var(--text-secondary);">Every product is lab-tested and certified 100% organic by our farm partners.</p>
+        </div>
+        <div>
+            <div class="feature-icon"><i class="fas fa-truck-fast"></i></div>
+            <h3 style="margin-bottom: 1rem;">Same-Day Harvest</h3>
+            <p style="color: var(--text-secondary);">We deliver items picked today, Ensuring you get the absolute peak of flavor.</p>
+        </div>
+        <div>
+            <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+            <h3 style="margin-bottom: 1rem;">Fair Trade First</h3>
+            <p style="color: var(--text-secondary);">We ensure our farmers earn a premium, supporting local rural economies.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 6: Testimonials (Real Images Assigned) -->
+<section class="home-section">
+    <div style="text-align: center; margin-bottom: 5rem;">
+        <h2 style="font-size: 3rem;">Nest Voices</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem;">
+        <div class="glass testimonial-card">
+            <p style="margin-bottom: 2rem;">"The sourdough is life-changing. I haven't bought supermarket bread since I discovered Fresh Nest."</p>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: url('/static/img/pink_lady_apples.png'); background-size: cover; background-position: center; border: 2px solid var(--accent-primary);"></div>
+                <div>
+                    <h5 style="margin: 0;">Sarah J.</h5>
+                    <small style="color: var(--text-secondary);">Gourmet Member</small>
+                </div>
+            </div>
+        </div>
+        <div class="glass testimonial-card">
+            <p style="margin-bottom: 2rem;">"The quality of the produce is unmatched. My kids are actually eating their greens now!"</p>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: url('/static/img/heirloom_tomatoes.png'); background-size: cover; background-position: center; border: 2px solid var(--accent-primary);"></div>
+                <div>
+                    <h5 style="margin: 0;">Mark R.</h5>
+                    <small style="color: var(--text-secondary);">Home Chef</small>
+                </div>
+            </div>
+        </div>
+        <div class="glass testimonial-card">
+            <p style="margin-bottom: 2rem;">"Customer service is as premium as the food. Truly the best marketplace experience online."</p>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: url('/static/img/hass_avocados.png'); background-size: cover; background-position: center; border: 2px solid var(--accent-primary);"></div>
+                <div>
+                    <h5 style="margin: 0;">Elena K.</h5>
+                    <small style="color: var(--text-secondary);">Loyal Customer</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 7: Newsletter -->
+<section class="home-section">
+    <div class="newsletter-box glass">
+        <h2 style="font-size: 3.5rem; margin-bottom: 1.5rem;">Join the Nest.</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 3rem; font-size: 1.2rem;">Get seasonal harvest updates and exclusive artisanal offers delivered to your inbox.</p>
+        <form style="display: flex; max-width: 600px; margin: 0 auto; gap: 1rem;">
+            <input type="email" placeholder="Enter your email" class="glass" style="flex: 1; padding: 1.25rem 2rem; border-radius: 16px; color: white;">
+            <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem;">Subscribe</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

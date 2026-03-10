@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Section 1: Hero -->
+<div class="glass" style="padding: 6rem; border-radius: 48px; text-align: center; margin-bottom: 6rem; position: relative; overflow: hidden; background: linear-gradient(rgba(136, 208, 75, 0.1), rgba(0,0,0,0.4)), url('/static/img/product.jpg'); background-size: cover; background-position: center;">
+    <div style="position: relative; z-index: 2;">
+        <h1 style="font-size: 4rem; margin-bottom: 2rem;">Our Story</h1>
+        <p style="font-size: 1.25rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">Rooted in passion, grown with heart. Discover the journey of Fresh Nest.</p>
+    </div>
+</div>
+
+<!-- Section 2: Our Mission -->
+<section class="home-section" style="padding-top: 0;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;">
+        <div>
+            <h2 style="font-size: 3rem; margin-bottom: 2rem;">The Seed of an Idea</h2>
+            <p style="color: var(--text-secondary); font-size: 1.15rem; line-height: 1.8;">Fresh Nest was born out of a simple observation: the disconnect between the earth and our tables. We set out to create a marketplace where premium, organic food isn't a luxury, but a standard—accessible, transparent, and direct.</p>
+        </div>
+        <div class="glass" style="padding: 3rem; border-radius: 32px; border-left: 4px solid var(--accent-primary);">
+            <h3 style="margin-bottom: 1.5rem;">The Mission</h3>
+            <p style="color: var(--text-secondary);">To empower local farmers and nourish communities by delivering the purest artisanal products straight from the source.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: Farm Partners -->
+<section class="home-section">
+    <div style="text-align: center; margin-bottom: 5rem;">
+        <h2 style="font-size: 3rem;">Grown with Care</h2>
+        <p style="color: var(--text-secondary); margin-top: 1rem;">We only partner with growers who treat the earth with respect.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem;">
+        <div class="glass" style="padding: 3rem; border-radius: 24px; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1.5rem;">👨‍🌾</div>
+            <h4>Local Artisans</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 1rem;">Over 50 family-run farms contribute to our seasonal harvest.</p>
+        </div>
+        <div class="glass" style="padding: 3rem; border-radius: 24px; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1.5rem;">☀️</div>
+            <h4>Seasonal Purity</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 1rem;">We exclusively sell what's in season, ensuring maximum nutrient density.</p>
+        </div>
+        <div class="glass" style="padding: 3rem; border-radius: 24px; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1.5rem;">🧪</div>
+            <h4>Zero Chemicals</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 1rem;">No synthetic pesticides, no GMOs. Just food, as nature intended.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Quality Commitment -->
+<section class="home-section">
+    <div class="glass" style="border-radius: 48px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr;">
+        <div style="background: url('/static/img/product.jpg'); background-size: cover; background-position: center; min-height: 400px;"></div>
+        <div style="padding: 5rem;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Uncompromising Standards</h2>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">Every loaf of bread, every bunch of kale, and every ounce of honey undergoes a rigorous quality check. We taste, we test, and we verify every single item before it enters the Nest.</p>
+            <ul style="list-style: none;">
+                <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                    <span style="color: var(--accent-primary);">✓</span> Hand-Picked Daily
+                </li>
+                <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                    <span style="color: var(--accent-primary);">✓</span> Lab-Verified Organic
+                </li>
+                <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+                    <span style="color: var(--accent-primary);">✓</span> Direct-from-Farm Chain
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Section 5: Sustainability -->
+<section class="home-section">
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: center;">
+        <div>
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Green to the Core</h2>
+            <p style="color: var(--text-secondary);">Sustainability isn't a buzzword for us—it's the only way forward.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div class="glass" style="padding: 2rem; border-radius: 24px;">
+                <h4 style="color: var(--accent-primary); margin-bottom: 1rem;">Zero Plastic</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);">Compostable packaging for 95% of our produce and pantry items.</p>
+            </div>
+            <div class="glass" style="padding: 2rem; border-radius: 24px;">
+                <h4 style="color: var(--accent-primary); margin-bottom: 1rem;">Carbon Neutral</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);">Offsetting every delivery through reforestation projects.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 6: Join the Community -->
+<section class="home-section" style="text-align: center;">
+    <div class="glass" style="padding: 5rem; border-radius: 48px; background: linear-gradient(135deg, rgba(136, 208, 75, 0.05), rgba(74, 124, 44, 0.05));">
+        <h2 style="font-size: 3rem; margin-bottom: 2rem;">Be Part of the Cycle</h2>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 3rem; font-size: 1.1rem;">Join thousands of families who are redefining what it means to eat well. Your support helps dozens of local farmers stay on their land.</p>
+        <div style="display: flex; justify-content: center; gap: 2rem;">
+            <a href="{{ url_for('shop') }}" class="btn btn-primary" style="padding: 1rem 3rem;">Browse the Market</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-secondary" style="padding: 1rem 3rem;">Get in Touch</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

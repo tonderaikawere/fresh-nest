@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 70vh; text-align: center;">
+    <div style="width: 100px; height: 100px; background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 3rem; color: white; font-size: 3rem;">
+        ✓
+    </div>
+    <h1 style="font-size: 4rem; margin-bottom: 1.5rem;">Order Confirmed.</h1>
+    <p style="color: var(--text-secondary); font-size: 1.25rem; max-width: 600px; margin-bottom: 4rem;">Thank you for your purchase. Your order #{{ order.id }} has been successfully placed and is being prepared for shipment.</p>
+    
+    <div class="glass" style="padding: 2.5rem; border-radius: 24px; max-width: 500px; width: 100%; margin-bottom: 4rem;">
+        <h3 style="margin-bottom: 1.5rem;">Order Summary</h3>
+        {% for item in order.items %}
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem; color: var(--text-secondary);">
+            <span>{{ item.product.name }}</span>
+            <span>${{ "%.2f"|format(item.price * item.quantity) }}</span>
+        </div>
+        {% endfor %}
+        <div style="border-top: 1px solid var(--border-color); margin-top: 1.5rem; padding-top: 1.5rem; display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem;">
+            <span>Total Paid</span>
+            <span style="color: var(--accent-primary);">${{ "%.2f"|format(order.total_price) }}</span>
+        </div>
+    </div>
+    
+    <a href="{{ url_for('home') }}" class="btn btn-primary" style="padding: 1.25rem 3rem;">Back to Home</a>
+</div>
+{% endblock %}

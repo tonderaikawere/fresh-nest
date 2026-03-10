@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Nest | Premium Food Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // Immediate theme detection to prevent flash
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'system';
+            const theme = savedTheme === 'system' 
+                ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : savedTheme;
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('home') }}" class="logo">FRESH NEST</a>
+        
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="theme-switch" id="theme-toggle" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('shop') }}">Market</a></li>
+            <li><a href="{{ url_for('about') }}">Our Story</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            {% if current_user.is_authenticated %}
+                <li><a href="{{ url_for('account') }}">Account</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('cart') }}" class="btn btn-primary nav-basket">Basket ({{ session.get('cart', {})|length }})</a></li>
+        </ul>
+    </nav>
+
+    <div class="container" style="padding-top: 100px; padding-bottom: 0;">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="glass flash-message {% if category == 'success' %}flash-success{% else %}flash-danger{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <main class="container" style="padding-top: 20px;">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <a href="{{ url_for('home') }}" class="logo">FRESH NEST</a>
+                <p style="color: var(--text-secondary); margin-top: 1rem;">Bringing the finest organic and artisanal foods straight to your kitchen.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Market</h4>
+                <ul>
+                    <li><a href="{{ url_for('shop') }}">All Produce</a></li>
+                    <li><a href="{{ url_for('home') }}#products">Seasonal Specials</a></li>
+                    <li><a href="{{ url_for('shop') }}">New Arrivals</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+                    <li><a href="{{ url_for('about') }}">Our Farm Partners</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 4rem; color: var(--text-secondary); font-size: 0.9rem;">
+            &copy; 2026 Fresh Nest Food Market. Developed by Tonde.
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
